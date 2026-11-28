@@ -37,6 +37,12 @@ export function LenisProvider({ children }: LenisProviderProps) {
       gestureOrientation: "vertical",
       smoothWheel: true,
       touchMultiplier: 2,
+      // Sideways gestures (a trackpad swipe along a photo strip) are the browser's. Anything
+      // mostly vertical goes through Lenis, even with the pointer over a horizontal strip.
+      // Marking those strips `data-lenis-prevent` instead made the browser scroll the page
+      // by a whole wheel notch, instantly, while Lenis was mid-animation: the page jumped
+      // ahead and snapped back, which read as shaking.
+      virtualScroll: ({ deltaX, deltaY }) => Math.abs(deltaX) <= Math.abs(deltaY),
     });
 
     lenisRef.current = lenis;

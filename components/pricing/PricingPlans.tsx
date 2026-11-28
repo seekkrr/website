@@ -232,7 +232,6 @@ export function PricingPlans({ plans }: PricingPlansProps) {
         </h2>
 
         <div
-          data-lenis-prevent
           className="relative hidden overflow-x-auto rounded-[24px] border-[3px] border-black bg-white md:block xl:rounded-[32px]"
         >
           <table className="w-full min-w-[720px] border-collapse text-left">
