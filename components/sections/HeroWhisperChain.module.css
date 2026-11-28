@@ -335,8 +335,18 @@
 .note {
   margin: 0;
   min-width: 0;
+  display: grid;
   font: 600 clamp(13px, 1.25cqw, 15px) / 1.4 var(--hero-font);
   color: rgba(0, 0, 0, 0.66);
+}
+
+/* both sentences share one cell; the hidden one still sets the height */
+.noteText {
+  grid-area: 1 / 1;
+}
+
+.noteText[data-on="false"] {
+  visibility: hidden;
 }
 
 /* narrow two-column layouts (small laptops): the six names no longer fit under the figures */

@@ -194,10 +194,16 @@ export function HeroWhisperChain() {
                             <Play className={styles.btnIcon} aria-hidden />
                             Pass it along
                         </button>
+                        {/* Both sentences sit in the same grid cell and only one shows, so the card is
+                            always as tall as the longer one. Swapping the text itself changed the line
+                            count on narrow screens and pushed the whole page down and up by ~18px. */}
                         <p className={styles.note}>
-                            {done
-                                ? "That is word of mouth. SeekKrr starts it with one creator visit."
-                                : `Passing it along… ${step + 1} of ${MESSAGES.length}`}
+                            <span className={styles.noteText} data-on={!done}>
+                                {`Passing it along… ${step + 1} of ${MESSAGES.length}`}
+                            </span>
+                            <span className={styles.noteText} data-on={done}>
+                                That is word of mouth. SeekKrr starts it with one creator visit.
+                            </span>
                         </p>
                     </div>
 
