@@ -88,15 +88,6 @@
   transform: translate(-2px, -3px);
 }
 
-.btnYellow {
-  background: var(--color-yellow-accent);
-  box-shadow: 4px 4px 0 #000;
-}
-
-.btnYellow:hover {
-  box-shadow: 7px 8px 0 #000;
-}
-
 .btnGreen {
   background: var(--color-green-dark);
   color: #fff;

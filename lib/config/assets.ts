@@ -3,28 +3,32 @@ export const CloudinaryIcons = {
   // Logo
   logoIcon:"https://img.seekkrr.com/website/seekkrr/SeekKrr_Logo_mw9777.svg",
 
-  balloon:"https://img.seekkrr.com/website/seekkrr/balloon_wtw4pu.svg",
-  coffee:"https://img.seekkrr.com/website/seekkrr/coffee_v35gbd.svg",
-  backpack:"https://img.seekkrr.com/website/seekkrr/bagpack_kgex1i.svg",
-  boat:"https://img.seekkrr.com/website/seekkrr/boat_xwygu6.svg",
-  sleepingBag:"https://img.seekkrr.com/website/seekkrr/tent_xk1gpt.svg",
-  tent:"https://img.seekkrr.com/website/seekkrr/sleepbag_zpfawr.svg",
+  // The drawn icons below (this group, Built for Explorers and Freedom) are small local
+  // WebP renders: 360px, about 25 KB each. The remote SVGs they replace were 1-6 MB of
+  // path data each, which made the home page stall while they downloaded and painted.
+  // Keep them as small images; do not point these back at the SVGs.
+  balloon:"/assets/images/icons/balloon.webp",
+  coffee:"/assets/images/icons/coffee.webp",
+  backpack:"/assets/images/icons/backpack.webp",
+  boat:"/assets/images/icons/boat.webp",
+  sleepingBag:"/assets/images/icons/sleeping-bag.webp",
+  tent:"/assets/images/icons/tent.webp",
 
   // Built for Explorers Icons
-  board:"https://img.seekkrr.com/website/seekkrr/board_avyzsw.svg",
-  kayake:"https://img.seekkrr.com/website/seekkrr/kayake_j8s4xn.svg",
-  compass:"https://img.seekkrr.com/website/seekkrr/compass_hhkehx.svg",
-  mountain:"https://img.seekkrr.com/website/seekkrr/mountain_vuahx6.svg",
-  lamp:"https://img.seekkrr.com/website/seekkrr/lamp_yxmd89.svg",
-  fire:"https://img.seekkrr.com/website/seekkrr/fire_mz1p4s.svg",
+  board:"/assets/images/icons/board.webp",
+  kayake:"/assets/images/icons/kayake.webp",
+  compass:"/assets/images/icons/compass.webp",
+  mountain:"/assets/images/icons/mountain.webp",
+  lamp:"/assets/images/icons/lamp.webp",
+  fire:"/assets/images/icons/fire.webp",
 
   // Freedom Section Icons
-  trees:"https://img.seekkrr.com/website/seekkrr/trees_wqd6os.svg",
-  sun:"https://img.seekkrr.com/website/seekkrr/sun_upedrc.svg",
-  drink:"https://img.seekkrr.com/website/seekkrr/drink_jydbdw.svg",
-  guitar:"https://img.seekkrr.com/website/seekkrr/guitar_wby5hz.svg",
-  binoculars:"https://img.seekkrr.com/website/seekkrr/bino_l7bpod.svg",
-  camera:"https://img.seekkrr.com/website/seekkrr/camera_rnwp8z.svg",
+  trees:"/assets/images/icons/trees.webp",
+  sun:"/assets/images/icons/sun.webp",
+  drink:"/assets/images/icons/drink.webp",
+  guitar:"/assets/images/icons/guitar.webp",
+  binoculars:"/assets/images/icons/binoculars.webp",
+  camera:"/assets/images/icons/camera.webp",
 
   // The SeekKrr Way Icons
   blackboardDesktop:"https://img.seekkrr.com/website/seekkrr/blackboard_desktop_zvhiot.jpg",

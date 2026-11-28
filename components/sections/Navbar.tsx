@@ -95,9 +95,12 @@ export function Navbar() {
             <div
                 className={cn(
                     "relative z-50 mx-auto flex w-full items-center justify-between gap-6 px-4 sm:px-6 md:px-10 xl:px-24 py-2 sm:py-3",
-                    "transition-[background-color,box-shadow,backdrop-filter] duration-300 motion-reduce:transition-none",
+                    "transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none",
+                    // Nearly opaque rather than a live backdrop blur: a blur has to be redrawn
+                    // over everything behind it on every scrolled frame, which showed up as
+                    // dropped frames. The page is light, so the sheet reads the same.
                     solid
-                        ? "bg-[rgba(253,253,253,0.8)] shadow-[0_1px_0_rgba(0,0,0,0.08)] backdrop-blur-xl backdrop-saturate-150"
+                        ? "bg-[rgba(253,253,253,0.96)] shadow-[0_1px_0_rgba(0,0,0,0.08)]"
                         : "bg-transparent",
                 )}
             >
