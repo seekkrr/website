@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Play } from "lucide-react";
+import { Download, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import styles from "./HeroWhisperChain.module.css";
 
@@ -125,12 +125,11 @@ export function HeroWhisperChain() {
                         The telephone game, except the message gets better with every person. One creator visit starts the chain.
                     </p>
 
+                    {/* One app for businesses and creators: one button, one name, one place. /app
+                        sends phones to their store and shows computers both stores and a QR code. */}
                     <div className={styles.cta}>
-                        <Link href="/business" className={cn(styles.btn, styles.btnYellow)}>
-                            For Business
-                            <ArrowUpRight className={styles.btnIcon} aria-hidden />
-                        </Link>
                         <Link href="/app" className={cn(styles.btn, styles.btnGreen)}>
+                            <Download className={styles.btnIcon} aria-hidden />
                             Get the app
                         </Link>
                     </div>

@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  motion,
-  useTime,
-  useTransform,
-  useMotionTemplate,
-} from "framer-motion";
+import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/config/site";
 
 /* ------------------------------------------------------------------ */
@@ -21,7 +16,7 @@ interface BirdCard {
 
 /**
  * The four birds, in the order they follow round the orbit (clockwise):
- * download the app, become a creator, find your next collab, travel and shoot.
+ * get the app, become a creator, find your next collab, travel and shoot.
  */
 const BIRD_CARDS: BirdCard[] = [
   {
@@ -56,7 +51,7 @@ const BIRD_CARDS: BirdCard[] = [
     angle: 180,
     lines: (
       <>
-        Download
+        Get
         <br />
         the
         <br />
@@ -108,8 +103,8 @@ export function TravelWithSeekKrr() {
             </h2>
           </div>
 
-          {/* Orbit Container (Static, no rotation, math done on individual birds) */}
-          <div className="absolute inset-0">
+          {/* The ring: one CSS rotation carries all four birds (see InjectBirdStyles) */}
+          <div className="bird-orbit absolute inset-0">
             {BIRD_CARDS.map((card) => (
               <OrbitBird key={card.angle} card={card} />
             ))}
@@ -123,48 +118,32 @@ export function TravelWithSeekKrr() {
 /* ------------------------------------------------------------------ */
 /*  Orbit Bird                                                        */
 /*                                                                    */
-/*  Architecture:                                                     */
-/*  Using Framer Motion useTime to mathematically lock translations   */
-/*  and rotations to Native JS Ticks, avoiding deeply nested CSS      */
-/*  matrix bugs and hardware acceleration weirdness.                  */
+/*  The ring (.bird-orbit) spins with one CSS animation. Each bird is */
+/*  an arm of that ring: rotate(angle) then translateY(-radius) puts  */
+/*  it on the circle, facing along it, at its own starting angle.     */
+/*  The text sits in two counter-rotating wrappers, so it stays       */
+/*  upright. It used to be driven from JavaScript every frame, from   */
+/*  page load and even while the section was far below the screen;    */
+/*  as CSS it runs on the compositor and costs nothing off screen.    */
 /* ------------------------------------------------------------------ */
 function OrbitBird({ card }: { card: BirdCard }) {
-  const time = useTime(); // Frame-perfect time in milliseconds
-  const duration = 35000; // 35 seconds per full orbit
-
-  // Calculate the absolute visual rotation of the orbit in degrees
-  const currentAbsoluteOrbitAngleDeg = useTransform(time, (t) => {
-    const progress = (t % duration) / duration;
-    return progress * 360 + card.angle;
-  });
-
   return (
-    <motion.div
+    <div
       className="absolute top-1/2 left-1/2"
-      style={
-        {
-          // Expose exact angle.
-          "--angle": useMotionTemplate`${currentAbsoluteOrbitAngleDeg}deg`,
-          // Explicitly mathematical trigonometric orbit path!
-          // 0 degrees => x=0, y=-R (Top position)
-          // Guaranteed Native JS/CSS sync without deeply nested rotation transforms.
-          "--radius": "clamp(190px, 26vw, 270px)",
-          transform:
-            "translate(calc(sin(var(--angle)) * var(--radius)), calc(cos(var(--angle)) * var(--radius) * -1))",
-          marginLeft: "-75px",
-          marginTop: "-150px",
-          width: "150px",
-          height: "300px",
-          willChange: "transform",
-        } as any
-      }
+      style={{
+        // 0 degrees is the top of the ring
+        transform: `rotate(${card.angle}deg) translateY(calc(var(--bird-radius) * -1))`,
+        marginLeft: "-75px",
+        marginTop: "-150px",
+        width: "150px",
+        height: "300px",
+      }}
     >
-      {/* Rotation container — both layers share this exact transform */}
+      {/* Rotation container: the bird faces along the ring */}
       <div
         className="absolute inset-0"
         style={{
-          transform: "rotate(var(--angle)) rotate(180deg)",
-          willChange: "transform",
+          transform: "rotate(180deg)",
           transformOrigin: "center center",
         }}
       >
@@ -185,35 +164,41 @@ function OrbitBird({ card }: { card: BirdCard }) {
         </div>
       </div>
 
-      {/* The Text — Fixed size, centered in the orbit element.
-                Uses fixed pixel dimensions so it NEVER changes size
-                regardless of the bird's flap/scale animation.
-            */}
+      {/* The Text — fixed size, centered on the bird, and always upright. The first wrapper
+          undoes the bird's own angle and the second undoes the ring's spin (same duration,
+          opposite direction), so the two cancel and the words never turn with the bird. */}
       <div
-        className="absolute overflow-hidden flex items-center justify-center text-center pointer-events-none"
-        style={{
-          width: "90px",
-          height: "130px",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-        }}
+        className="absolute top-1/2 left-1/2 h-0 w-0 pointer-events-none"
+        style={{ transform: `rotate(${-card.angle}deg)` }}
       >
-        <div className="w-full h-full flex items-center justify-center px-1 overflow-hidden">
-          <span
-            className="font-jakarta font-bold text-[9px] sm:text-[10px] lg:text-[12px] leading-[1.2] drop-shadow-sm"
-            style={{ color: card.textColor, wordBreak: "break-word" }}
+        <div className="bird-keep-upright h-0 w-0">
+          <div
+            className="absolute overflow-hidden flex items-center justify-center text-center"
+            style={{
+              width: "90px",
+              height: "130px",
+              top: 0,
+              left: 0,
+              transform: "translate(-50%, -50%)",
+            }}
           >
-            {card.lines}
-          </span>
+            <div className="w-full h-full flex items-center justify-center px-1 overflow-hidden">
+              <span
+                className="font-jakarta font-bold text-[9px] sm:text-[10px] lg:text-[12px] leading-[1.2] drop-shadow-sm"
+                style={{ color: card.textColor, wordBreak: "break-word" }}
+              >
+                {card.lines}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/*  CSS Bob Animations (injected at component level)                  */
+/*  CSS animations (injected at component level)                      */
 /* ------------------------------------------------------------------ */
 export function InjectBirdStyles() {
   return (
@@ -223,6 +208,20 @@ export function InjectBirdStyles() {
             @keyframes bird-flap {
                 0%, 100% { transform: scaleY(1); }
                 50% { transform: scaleY(0.85); }
+            }
+            @keyframes bird-orbit-spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+            .bird-orbit {
+                --bird-radius: clamp(190px, 26vw, 270px);
+                animation: bird-orbit-spin 35s linear infinite;
+            }
+            .bird-keep-upright {
+                animation: bird-orbit-spin 35s linear infinite reverse;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .bird-orbit, .bird-keep-upright { animation: none; }
             }
         `,
       }}
