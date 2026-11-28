@@ -152,7 +152,7 @@ export function PlacesRail({ places }: { places: TrailPlace[] }) {
           See all places <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
-      <ul data-lenis-prevent className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-5 pt-2 sm:mx-0 sm:px-1">
+      <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-5 pt-2 sm:mx-0 sm:px-1">
         {places.map((p, i) => {
           const kind = kindOf(p);
           return (

@@ -393,10 +393,17 @@ function QuestMap() {
     const stage = stageRef.current, track = trackRef.current;
     if (!stage || !track) return;
     let raf = 0;
+    let lastW = -1, lastVh = -1;
     const layout = () => {
       const path = measureRef.current;
       if (!path) return;
       const w = stage.clientWidth, vh = stage.clientHeight, wide = w >= 1024;
+      // The road depends on these two sizes only. The body also changes height whenever an
+      // image loads or a font swaps in, and redrawing it (1000 path samples, then a re-render
+      // of the whole map) on each of those froze the page for most of a second at load.
+      if (w === lastW && vh === lastVh) return;
+      lastW = w;
+      lastVh = vh;
       const road = buildRoad(w, vh, wide);
       path.setAttribute("d", road.d);
       const len = path.getTotalLength();

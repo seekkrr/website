@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Play } from "lucide-react";
+import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import styles from "./HeroWhisperChain.module.css";
 
@@ -38,6 +38,8 @@ const BUBBLE_BG = [
 const LAST = MESSAGES.length - 1;
 const START_DELAY_MS = 800;
 const STEP_MS = 1300;
+// How long the finished chain (stamp and all) stays up before it starts over.
+const HOLD_MS = 2800;
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const subscribeReducedMotion = (onChange: () => void) => {
@@ -48,15 +50,20 @@ const subscribeReducedMotion = (onChange: () => void) => {
 const getReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches;
 
 export function HeroWhisperChain() {
-    // The chain starts on its own once, then plays again whenever the visitor asks.
-    const [current, setCurrent] = useState(0);
+    // The chain starts on its own and loops. Clicking anyone starts the message from them.
+    const [current, setCurrent] = useState(0); // who has it now
+    const [from, setFrom] = useState(0); // who it started with: the people before them stay grey
+    const [run, setRun] = useState(0); // bumped by every click, so a second click on the same person restarts
     const [playing, setPlaying] = useState(false);
+    const [inView, setInView] = useState(true);
+    const [announcement, setAnnouncement] = useState("");
     const canAnimate = useRef(false);
+    const rootRef = useRef<HTMLElement>(null);
     const figureRefs = useRef<(SVGSVGElement | null)[]>([]);
     const bubbleRef = useRef<HTMLDivElement>(null);
     const reduceMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
 
-    // With reduced motion the finished chain is shown at rest; Pass it along still plays it.
+    // With reduced motion the finished chain is shown at rest; a click plays it once from that person.
     const step = reduceMotion && !playing ? LAST : current;
 
     useEffect(() => {
@@ -68,11 +75,33 @@ export function HeroWhisperChain() {
         return () => window.clearTimeout(t);
     }, [reduceMotion]);
 
+    // A loop that never stops should not run while nobody can see it.
     useEffect(() => {
-        if (!playing || current >= LAST) return;
-        const t = window.setTimeout(() => setCurrent((s) => s + 1), STEP_MS);
+        const el = rootRef.current;
+        if (!el || typeof IntersectionObserver === "undefined") return;
+        const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.15 });
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+
+    useEffect(() => {
+        if (!playing || !inView) return;
+        const atEnd = current >= LAST;
+        const t = window.setTimeout(
+            () => {
+                if (!atEnd) {
+                    setCurrent((s) => s + 1);
+                    return;
+                }
+                // The finished chain has had its moment.
+                setFrom(0);
+                if (reduceMotion) setPlaying(false); // plays once, then rests on the finished chain
+                else setCurrent(0); // and starts over
+            },
+            atEnd ? HOLD_MS : STEP_MS,
+        );
         return () => window.clearTimeout(t);
-    }, [playing, current]);
+    }, [playing, inView, current, run, reduceMotion]);
 
     // The person who just heard it hops, and so does the bubble.
     useEffect(() => {
@@ -94,12 +123,16 @@ export function HeroWhisperChain() {
             ],
             { duration: 600, easing: "cubic-bezier(.3,1.4,.5,1)" },
         );
-    }, [step, reduceMotion]);
+    }, [step, run, reduceMotion]);
 
-    const passItAlong = useCallback(() => {
+    const startFrom = useCallback((i: number) => {
         canAnimate.current = true;
-        setCurrent(0);
+        setFrom(i);
+        setCurrent(i);
         setPlaying(true);
+        setRun((r) => r + 1);
+        // Announced once per click; the loop itself is not read out.
+        setAnnouncement(`${PEOPLE[i].name}: ${MESSAGES[i]}`);
     }, []);
 
     const done = step === LAST;
@@ -107,6 +140,7 @@ export function HeroWhisperChain() {
 
     return (
         <section
+            ref={rootRef}
             aria-labelledby="home-hero-title"
             className={cn(styles.root, "relative flex w-full justify-center bg-theme-beige px-6 pb-8 pt-32 md:px-12 lg:px-24")}
         >
@@ -125,12 +159,11 @@ export function HeroWhisperChain() {
                         The telephone game, except the message gets better with every person. One creator visit starts the chain.
                     </p>
 
+                    {/* One app for businesses and creators: one button, one name, one place. /app
+                        sends phones to their store and shows computers both stores and a QR code. */}
                     <div className={styles.cta}>
-                        <Link href="/business" className={cn(styles.btn, styles.btnYellow)}>
-                            For Business
-                            <ArrowUpRight className={styles.btnIcon} aria-hidden />
-                        </Link>
                         <Link href="/app" className={cn(styles.btn, styles.btnGreen)}>
+                            <Download className={styles.btnIcon} aria-hidden />
                             Get the app
                         </Link>
                     </div>
@@ -153,10 +186,10 @@ export function HeroWhisperChain() {
                                     key={person.name}
                                     type="button"
                                     className={styles.fig}
-                                    data-on={i <= step}
+                                    data-on={i >= from && i <= step}
                                     style={{ "--c": person.color } as CSSProperties}
-                                    onClick={passItAlong}
-                                    aria-label={`${person.name}. Pass it along again`}
+                                    onClick={() => startFrom(i)}
+                                    aria-label={`${person.name}. Start the chain from here`}
                                 >
                                     <svg
                                         ref={(el) => {
@@ -191,20 +224,22 @@ export function HeroWhisperChain() {
                     </div>
 
                     <div className={styles.foot}>
-                        <button type="button" className={styles.go} onClick={passItAlong}>
-                            <Play className={styles.btnIcon} aria-hidden />
-                            Pass it along
-                        </button>
+                        {/* Both sentences sit in the same grid cell and only one shows, so the card is
+                            always as tall as the longer one. Swapping the text itself changed the line
+                            count on narrow screens and pushed the whole page down and up by ~18px. */}
                         <p className={styles.note}>
-                            {done
-                                ? "That is word of mouth. SeekKrr starts it with one creator visit."
-                                : `Passing it along… ${step + 1} of ${MESSAGES.length}`}
+                            <span className={styles.noteText} data-on={!done}>
+                                {`Passing it along… ${step + 1} of ${MESSAGES.length}`}
+                            </span>
+                            <span className={styles.noteText} data-on={done}>
+                                That is word of mouth. SeekKrr starts it with one creator visit.
+                            </span>
                         </p>
                     </div>
 
-                    {/* The bubble is decorative to the eye; this announces what was said. */}
+                    {/* The bubble is decorative to the eye; this announces what was said when someone is picked. */}
                     <p className="sr-only" aria-live="polite">
-                        {MESSAGES[step]}
+                        {announcement}
                     </p>
                 </div>
             </div>

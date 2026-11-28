@@ -154,7 +154,6 @@ function PhoneCarousel({ photos, name, onOpen }: ViewProps) {
       <div
         ref={trackRef}
         onScroll={onScroll}
-        data-lenis-prevent
         className="no-scrollbar flex aspect-[4/3] snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
       >
         {photos.map((src, i) => (

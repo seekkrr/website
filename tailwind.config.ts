@@ -74,6 +74,20 @@ const config: Config = {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        // The drawn icons beside the headlines. CSS, so it runs on the compositor and is
+        // free while hidden or off screen (the old per-icon JavaScript loops were not).
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-15px)" },
+        },
+        drift: {
+          "0%, 100%": { transform: "translateX(-15px)" },
+          "50%": { transform: "translateX(15px)" },
+        },
+        "drift-alt": {
+          "0%, 100%": { transform: "translateX(15px)" },
+          "50%": { transform: "translateX(-15px)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.6s ease-out forwards",
@@ -81,6 +95,9 @@ const config: Config = {
         "scale-in": "scale-in 0.5s ease-out forwards",
         "slide-in-right": "slide-in-right 0.5s ease-out forwards",
         marquee: "marquee 36s linear infinite",
+        float: "float 4s ease-in-out infinite",
+        drift: "drift 5s ease-in-out infinite",
+        "drift-alt": "drift-alt 5s ease-in-out 0.5s infinite backwards",
       },
     },
   },
