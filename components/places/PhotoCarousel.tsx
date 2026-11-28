@@ -44,7 +44,6 @@ export function PhotoCarousel({ photos, name }: PhotoCarouselProps) {
       <div
         ref={trackRef}
         id={`${id}-track`}
-        data-lenis-prevent
         tabIndex={0}
         role="group"
         aria-label="Photo strip, scroll sideways"

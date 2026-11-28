@@ -34,7 +34,6 @@ export async function PartnerWall() {
           </Link>
         </div>
         <ul
-          data-lenis-prevent
           className="no-scrollbar relative -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 pt-1 sm:mx-0 sm:px-1"
         >
           {businesses.map((business) => {
