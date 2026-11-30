@@ -15,6 +15,10 @@
           {
             "/": "/t/*",
             "comment": "A creator's tracking link opens the place it points at"
+          },
+          {
+            "/": "/q/*",
+            "comment": "A QR poster opens the app, which counts the scan for that poster"
           }
         ]
       }

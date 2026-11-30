@@ -7,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // /t/ links are tracking redirects.
-        disallow: ["/api/", "/t/"],
+        // /t/ (creator links) and /q/ (QR posters) are tracking redirects.
+        disallow: ["/api/", "/t/", "/q/"],
       },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
