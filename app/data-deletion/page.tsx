@@ -83,7 +83,7 @@ export default function DataDeletionPage() {
                             </li>
                             <li className="pl-2">
                                 <strong className={strong}>In the {siteConfig.name} app.</strong> Delete your account
-                                from Profile → Settings → Delete account. Your Instagram data is deleted with it.
+                                from the Profile tab: Delete Account, at the bottom. Your Instagram data is deleted with it.
                             </li>
                             <li className="pl-2">
                                 <strong className={strong}>By email.</strong> Write to {email} from the email address
