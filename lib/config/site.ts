@@ -29,7 +29,7 @@ export const siteConfig = {
   partnerPortalUrl,
   appScheme: "seekkrr://",
   termsLastUpdated: "February 23, 2026",
-  privacyLastUpdated: "February 9, 2026",
+  privacyLastUpdated: "December 3, 2026",
   refundLastUpdated: "April 4, 2026",
   creatorPayoutLink: "/creator-terms",
   creatorTermsLink: "/creator-terms",
