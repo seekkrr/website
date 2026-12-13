@@ -10,6 +10,7 @@ const FOOTER_LINKS = [
     ...(siteFeatures.plans ? [{ name: "Business Pricing", href: "/business/pricing" }] : []),
     { name: "Terms and Conditions", href: "/terms" },
     { name: "Privacy Policy", href: "/privacy" },
+    { name: "Data Deletion", href: "/data-deletion" },
     { name: "Creator Terms", href: siteConfig.creatorTermsLink },
     { name: "Business Terms", href: siteConfig.businessTermsLink },
 ];

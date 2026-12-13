@@ -38,6 +38,23 @@ export interface ApiErrorResponse {
 
 export type ApiResponse = ApiSuccessResponse | ApiErrorResponse;
 
+/** "done": the data was deleted. "no_data": we held nothing for that person. */
+export type InstagramDeletionStatus = "done" | "no_data";
+
+export interface InstagramDeletionRequest {
+  confirmation_code: string;
+  status: InstagramDeletionStatus;
+  /** ISO 8601, UTC (may come without an offset). */
+  requested_at: string | null;
+  /** ISO 8601, UTC (may come without an offset). */
+  done_at: string | null;
+}
+
+export interface InstagramDeletionStatusResponse {
+  success: true;
+  request: InstagramDeletionRequest;
+}
+
 // ── Helpers ────────────────────────────────────────────────────────────────
 
 export class ApiError extends Error {
@@ -122,4 +139,19 @@ export function submitQuery(
     method: "POST",
     body: JSON.stringify(payload),
   });
+}
+
+/**
+ * Status of an Instagram data-deletion request that Meta forwarded to us,
+ * looked up by the confirmation code Meta gave the person. Public, no login.
+ * GET /api/v2/instagram/meta/data-deletion/{code} (404 when the code is unknown)
+ */
+export function getInstagramDeletionStatus(
+  code: string,
+  options: RequestInit = {}
+): Promise<InstagramDeletionStatusResponse> {
+  return request<InstagramDeletionStatusResponse>(
+    `/api/v2/instagram/meta/data-deletion/${encodeURIComponent(code)}`,
+    options
+  );
 }
