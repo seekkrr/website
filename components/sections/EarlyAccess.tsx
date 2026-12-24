@@ -3,6 +3,7 @@
 import type { ComponentProps } from "react";
 import { motion } from "framer-motion";
 import { CloudinaryIcons } from "@/lib/config/assets";
+import { siteConfig } from "@/lib/config/site";
 import { FloatingIcon } from "@/components/ui/FloatingIcon";
 
 // The icons around the statement pop when you hover or press them.
@@ -55,6 +56,9 @@ export function EarlyAccess() {
             <h2 className="font-handwriting text-[40px] sm:text-[50px] lg:text-[56px] xl:text-[60px] leading-[1.1] text-black font-bold tracking-wide whitespace-pre-line">
               {"One app for\nbusinesses and creators"}
             </h2>
+            <p className="mt-4 max-w-[520px] font-sans text-[16px] leading-relaxed text-black/75 md:text-[18px]">
+              {siteConfig.description}
+            </p>
           </motion.div>
 
           {/* Right Icons Matrix */}

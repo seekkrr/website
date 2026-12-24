@@ -25,7 +25,7 @@ const ALL_ITEMS: { icon: LucideIcon; title: string; body: string; tone: string; 
   {
     icon: Hash,
     title: "Disclosure built in",
-    body: "Every brief carries #ad, #collab or #gifted, in line with ASCI guidelines.",
+    body: "Every brief carries #collab, in line with ASCI guidelines.",
     tone: "bg-theme-yellow [box-shadow:5px_5px_0_#000]",
     disclosure: true,
   },

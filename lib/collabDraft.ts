@@ -2,7 +2,7 @@
 // collab card. Purely presentational: sign-up happens in the Partner Portal.
 
 export type DeliverableType = "reel" | "post" | "story" | "video" | "review";
-export type Disclosure = "#ad" | "#collab" | "#gifted";
+export type Disclosure = "#collab";
 export type CollabMode = "open" | "approval";
 
 export interface Deliverable {
@@ -20,7 +20,7 @@ export interface CollabDraft {
 }
 
 export const DELIVERABLE_TYPES: DeliverableType[] = ["reel", "story", "post", "video", "review"];
-export const DISCLOSURES: Disclosure[] = ["#collab", "#ad", "#gifted"];
+export const DISCLOSURES: Disclosure[] = ["#collab"];
 export const MAX_DELIVERABLE_COUNT = 5;
 
 export const LIMITS = { want: 80, offer: 80, description: 300 } as const;
