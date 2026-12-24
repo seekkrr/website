@@ -33,7 +33,8 @@ export function StructuredData({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+      // Business names come from the API: escape "<" so "</script>" in one can't end this tag.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData).replace(/</g, "\\u003c") }}
     />
   );
 }

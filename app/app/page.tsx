@@ -3,7 +3,7 @@ import Image from "next/image";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { StoreBadges } from "@/components/collabs/StoreBadges";
-import { siteConfig } from "@/lib/config/site";
+import { siteConfig, siteFeatures } from "@/lib/config/site";
 import { StoreRedirect } from "./StoreRedirect";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default async function GetAppPage() {
             Get <span className="font-caveat text-[1.15em]">SeekKrr</span>
           </h1>
           <p className="mt-4 max-w-[30rem] text-lg text-black/70">
-            Your Local Discovery Engine. Find hidden gems picked by locals, follow quests, and collab with local
+            Your Local Discovery Engine. Find hidden gems picked by locals{siteFeatures.quests ? ", follow quests," : ""} and collab with local
             businesses as a creator.
           </p>
           <StoreBadges className="mt-8" />

@@ -7,6 +7,7 @@ import { getMarkdownPolicy } from "@/lib/utils/policy";
 export const metadata: Metadata = {
     title: "Privacy Policy",
     description: `Privacy Policy for ${siteConfig.name}. Learn about our policies regarding the collection, use, and disclosure of personal data.`,
+    alternates: { canonical: "/privacy" },
 };
 
 export default async function PrivacyPolicyPage() {

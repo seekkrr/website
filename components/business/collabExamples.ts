@@ -58,7 +58,7 @@ export const COLLAB_EXAMPLES: CollabExample[] = [
         { type: "reel", count: 1 },
         { type: "story", count: 3 },
       ],
-      disclosure: "#ad",
+      disclosure: "#collab",
     },
   },
   {

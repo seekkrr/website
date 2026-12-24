@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import { HeroWhisperChain, EarlyAccess, BuiltForExplorers, WhatYouGet, FreedomSection, TheSeekKrrWay, TravelWithSeekKrr } from "@/components/sections";
 import { siteConfig } from "@/lib/config/site";
-import { StructuredData } from "@/components/seo/StructuredData";
 import { PartnerWall } from "@/components/business/PartnerWall";
 
 const description = siteConfig.description;
@@ -25,27 +24,6 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="relative min-h-screen bg-theme-beige">
-      <StructuredData
-        type="SoftwareApplication"
-        data={{
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: siteConfig.name,
-          operatingSystem: "Android, iOS",
-          applicationCategory: ["TravelApplication"],
-          description,
-          offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "INR",
-          },
-          downloadUrl: siteConfig.playStoreUrl,
-          installUrl: siteConfig.playStoreUrl,
-          featureList:
-            "Places picked by locals, Map of cafés, stays and adventures, Stories from travel creators, Collabs between creators and local businesses, Reviewed listings",
-          screenshot: `${siteConfig.url}/assets/images/og-image.png`,
-        }}
-      />
       {/* Hero Section: the whisper chain, one creator visit passed along until someone books */}
       <HeroWhisperChain />
 

@@ -57,9 +57,7 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: "/",
-  },
+  // No canonical here: pages without their own would inherit it and all point at the homepage.
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -140,10 +138,14 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "Organization",
+                  "@id": `${siteConfig.url}/#organization`,
                   name: siteConfig.name,
+                  legalName: siteConfig.company,
+                  description: siteConfig.description,
                   url: siteConfig.url,
                   logo: `${siteConfig.url}${siteConfig.assets.logoIconLargePath}`,
-                  sameAs: Object.values(siteConfig.socials),
+                  // Public profiles only: the WhatsApp link is a group invite.
+                  sameAs: [siteConfig.socials.instagram, siteConfig.socials.linkedin, siteConfig.socials.twitter],
                   contactPoint: {
                     "@type": "ContactPoint",
                     email: siteConfig.email,
@@ -152,20 +154,27 @@ export default function RootLayout({
                 },
                 {
                   "@type": "WebSite",
+                  "@id": `${siteConfig.url}/#website`,
                   name: siteConfig.name,
                   url: siteConfig.url,
+                  publisher: { "@id": `${siteConfig.url}/#organization` },
                 },
                 {
                   "@type": "MobileApplication",
+                  "@id": `${siteConfig.url}/#app`,
                   name: siteConfig.name,
-                  operatingSystem: "ANDROID",
+                  description: siteConfig.description,
+                  operatingSystem: "Android, iOS",
                   applicationCategory: "TravelApplication",
+                  featureList:
+                    "Places picked by locals, Map of cafés, stays and adventures, Collabs between creators and local businesses, Reviewed listings",
                   offers: {
                     "@type": "Offer",
                     price: "0",
                     priceCurrency: "INR",
                   },
-                  installUrl: siteConfig.playStoreUrl,
+                  installUrl: [siteConfig.playStoreUrl, siteConfig.appStoreUrl],
+                  publisher: { "@id": `${siteConfig.url}/#organization` },
                 },
               ],
             }),

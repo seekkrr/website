@@ -67,7 +67,7 @@ const STEPS: Record<View, Step[]> = {
     siteFeatures.disclosureLabel
       ? {
           title: "Post with disclosure, get rated",
-          body: "Follow the brief, add #ad, #collab or #gifted, and drop your links in the app.",
+          body: "Follow the brief, add #collab, and drop your links in the app.",
           icon: Camera,
           visual: "content",
         }
