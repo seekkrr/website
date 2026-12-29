@@ -1,7 +1,7 @@
 {
   "name": "SeekKrr — Word of Mouth for Businesses, Powered by Creators",
   "short_name": "SeekKrr",
-  "description": "Local cafés, stays and adventures host travel creators, and their stories get people talking. Clear briefs, verified check-ins and no cold DMs.",
+  "description": "SeekKrr is an app where cafés, stays and adventure businesses in India host travel creators in exchange for content. Piloting in Bir, Himachal Pradesh.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -29,6 +29,10 @@
       "platform": "play",
       "url": "https://play.google.com/store/apps/details?id=com.seekkrr.app",
       "id": "com.seekkrr.app"
+    },
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/in/app/seekkrr/id6813190942"
     }
   ]
 }

@@ -6,8 +6,8 @@ import { siteConfig } from "@/lib/config/site";
 import { StructuredData } from "@/components/seo/StructuredData";
 
 export const metadata: Metadata = {
-  title: `Travel Stories & Adventure Chronicles | ${siteConfig.name}`,
-  description: `Authentic travel stories and adventure chronicles from around the world. Coming soon to ${siteConfig.name} — the ultimate quest travel app.`,
+  title: "Travel stories",
+  description: `Travel stories from creators who visit local cafés, stays and adventure businesses. Coming soon to ${siteConfig.name}.`,
   alternates: {
     canonical: "/stories",
   },
@@ -35,9 +35,8 @@ export default function ComingSoonPage() {
           </h2>
 
           <p className="font-sans text-[16px] sm:text-[18px] text-black/80 leading-relaxed mb-8">
-            We're crafting incredible travel stories curated by local experts.
-            Get ready to dive into authentic adventures and discover hidden gems
-            from around the world!
+            Stories from the creators visiting cafés, stays and adventure spots
+            on SeekKrr, starting in Bir, Himachal Pradesh.
           </p>
 
           {/* Action Buttons */}

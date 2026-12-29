@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const COLLAB_POINTS = [
   "You must be 18 or older, and the handles you add must be yours. We may ask you to prove it with a code in your bio.",
   "Redeem a collab only when you are at the place, and let staff enter their own code or scan your QR.",
-  "Follow the brief, post within the time it gives, and always include the disclosure label (#ad, #collab or #gifted).",
+  "Follow the brief, post within the time it gives, and always include the #collab disclosure label.",
   "Collabs are personal: don't sell, swap or hand them to someone else.",
   "Businesses may reuse your posts only as the brief's usage rights say; you keep ownership of your content.",
   "Your contact details are shared with a business only after you agree. Report or block anyone who makes you uncomfortable.",

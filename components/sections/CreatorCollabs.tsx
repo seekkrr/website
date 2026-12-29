@@ -6,43 +6,9 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Reveal } from "@/components/collabs/Reveal";
 import { CollabTrail } from "@/components/creators/CollabTrail";
 import { TrailFinale } from "@/components/creators/TrailFinale";
+import { CREATOR_FAQ } from "@/components/creators/creatorFaq";
 import type { TrailPlace } from "@/components/creators/PlacesTown";
 import { siteConfig, siteFeatures } from "@/lib/config/site";
-
-const FAQ = [
-  {
-    id: "followers",
-    q: "Do I need a big following?",
-    a: siteFeatures.matchmaking
-      ? "No. Most collabs are open to every creator who has opted in. Some businesses ask for verified handles, and in SeekKrr Match your reliability and ratings count for more than follower numbers."
-      : "No. Most collabs are open to every creator who has opted in. Some businesses ask for verified handles, and your reliability and ratings count for more than follower numbers.",
-  },
-  {
-    id: "paid",
-    q: "Are collabs paid?",
-    a: "Collabs are exchanges: a stay, a meal or an experience for content. What you earn from quests works exactly as before.",
-  },
-  {
-    id: "ahead",
-    q: "Can I plan a visit before I get there?",
-    a: "Yes. Some collabs show Request visit: pick your dates and the business approves. On the day, check in and redeem as usual.",
-  },
-  {
-    id: "late",
-    q: "What if I can't post in time?",
-    a: "Every brief says how many days you have to post. If plans change, cancel the collab from My Collabs before your visit. Missed deadlines count against your reliability.",
-  },
-  {
-    id: "safety",
-    q: "What if something feels off at a visit?",
-    a: "Leave, then report the business from the app. Reports go to our moderation team, and you can block a business so it never shows up for you again. Your phone number and email are only shared once a business approves your request.",
-  },
-  {
-    id: "where",
-    q: "Where can I collab?",
-    a: "We're starting in Bir, Himachal Pradesh, and opening more regions soon. Collab pins only appear on the map where collabs are live.",
-  },
-];
 
 /** Collabs on the /creators page: the trail you walk, how it ends, and the small print. */
 export function CreatorCollabs({ places = [] }: { places?: TrailPlace[] }) {
@@ -94,8 +60,8 @@ export function CreatorCollabs({ places = [] }: { places?: TrailPlace[] }) {
           </h3>
           <Accordion
             headingLevel={4}
-            defaultOpen={[FAQ[0].id]}
-            items={FAQ.map((item) => ({ id: item.id, title: item.q, content: <p>{item.a}</p> }))}
+            defaultOpen={[CREATOR_FAQ[0].id]}
+            items={CREATOR_FAQ.map((item) => ({ id: item.id, title: item.q, content: <p>{item.a}</p> }))}
           />
         </div>
       </section>

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { HeroCreator, CreatorRegister, CreatorSteps, CreatorFeatures, CreatorCollabs } from "@/components/sections";
-import { siteConfig } from "@/lib/config/site";
+import { siteConfig, siteFeatures } from "@/lib/config/site";
 
 import { StructuredData } from "@/components/seo/StructuredData";
+import { faqJsonLd } from "@/components/business/BusinessFaq";
+import { CREATOR_FAQ } from "@/components/creators/creatorFaq";
 import { ParagliderFlight } from "@/components/creators/ParagliderFlight";
 import type { TrailPlace } from "@/components/creators/PlacesTown";
 import { getPublicBusinesses } from "@/lib/collabs";
 
 export const metadata: Metadata = {
-    title: `Creators | Collab with local businesses on ${siteConfig.name}`,
+    title: "Creators | Collab with local businesses",
     description:
-        `Get listed as a ${siteConfig.name} creator, then check in at local cafés, stays and experiences, redeem collabs with the staff's code and post your content. You can build quests and earn too.`,
+        `Get listed as a ${siteConfig.name} creator, then check in at local cafés, stays and experiences, redeem collabs with the staff's code and post your content.${siteFeatures.quests ? " You can build quests and earn too." : ""}`,
     alternates: {
         canonical: "/creators",
     },
@@ -38,11 +40,16 @@ export default async function CreatorsPage() {
                     { name: "Creators", item: "/creators" },
                 ]}
             />
+            <StructuredData type="FAQPage" data={faqJsonLd(CREATOR_FAQ)} />
             <HeroCreator />
             <CreatorRegister />
             <CreatorCollabs places={places} />
-            <CreatorSteps />
-            <CreatorFeatures />
+            {siteFeatures.quests && (
+                <>
+                    <CreatorSteps />
+                    <CreatorFeatures />
+                </>
+            )}
             {/* takes off at the top, lands in the collab finale */}
             <ParagliderFlight />
         </div>

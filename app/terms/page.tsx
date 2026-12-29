@@ -7,6 +7,7 @@ import { getMarkdownPolicy } from "@/lib/utils/policy";
 export const metadata: Metadata = {
     title: "Terms of Service",
     description: `Terms of Service for ${siteConfig.name}. Rules and guidelines for using our platform.`,
+    alternates: { canonical: "/terms" },
 };
 
 export default async function TermsOfServicePage() {

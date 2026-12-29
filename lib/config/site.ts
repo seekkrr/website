@@ -36,8 +36,10 @@ export const siteConfig = {
   businessTermsLink: "/business-terms",
   // The line used in browser tab titles, link previews and the mobile menu.
   tagline: "Word of Mouth for Businesses, Powered by Creators",
+  // What SeekKrr is, in one line. Search and AI engines quote this, so every page,
+  // the structured data and our store and social profiles should say the same thing.
   description:
-    "Local cafés, stays and adventures host travel creators, and their stories get people talking. Clear briefs, verified check-ins and no cold DMs.",
+    "SeekKrr is an app where cafés, stays and adventure businesses in India host travel creators in exchange for content. Piloting in Bir, Himachal Pradesh.",
   assets: {
     logoTextPath: "/assets/images/SeekKrr_Text.png",
     // The round Seekकर mountain logo (navbar). The browser tab and home-screen
@@ -65,12 +67,15 @@ export const siteFeatures: Readonly<{
   plans: boolean;
   /** AI creator matching (SeekKrr Match): the explainer section, "AI Match" badges and copy. */
   matchmaking: boolean;
-  /** The #collab / #ad / #gifted label on UGC briefs and the builder's label picker. */
+  /** The #collab label on UGC briefs and the builder's label picker. */
   disclosureLabel: boolean;
+  /** Quests creators build and sell: two /creators sections and the lines that mention them. */
+  quests: boolean;
 }> = {
   plans: false,
   matchmaking: false,
   disclosureLabel: false,
+  quests: false,
 };
 
 /** Fixed Partner Portal routes the website hands visitors off to. */

@@ -7,6 +7,7 @@ import { getMarkdownPolicy } from "@/lib/utils/policy";
 export const metadata: Metadata = {
     title: "Refund and Cancellation Policy",
     description: `Refund and Cancellation Policy for ${siteConfig.name}. Learn about our policies regarding cancellations and refunds for products and services.`,
+    alternates: { canonical: "/refund" },
 };
 
 export default async function RefundPolicyPage() {

@@ -13,15 +13,15 @@ import { PlacesRail, TownStrip, type TrailPlace } from "./PlacesTown";
 
 /*
  * The end of the collab trail, in Bir: the sun comes up over the mountains,
- * the trip develops as polaroids (each "paid with" content), the seven stamps
+ * the trip develops as polaroids (each "in exchange for" content), the seven stamps
  * thump in, and the page's paraglider lands on the landing site at the bottom
  * (#landing-site, see ParagliderFlight).
  */
 
 const POLAROIDS = [
-  { icon: CloudinaryIcons.coffee, bg: "bg-theme-yellow", caption: "Lunch with a view", paid: "Paid with 1 Reel", rotate: -8 },
-  { icon: CloudinaryIcons.sleepingBag, bg: "bg-theme-blue", caption: "Two nights in Bir", paid: "Paid with 2 Stories", rotate: 3 },
-  { icon: CloudinaryIcons.balloon, bg: "bg-theme-orange", caption: "Up in the sky", paid: "Paid with 1 Reel", rotate: 10 },
+  { icon: CloudinaryIcons.coffee, bg: "bg-theme-yellow", caption: "Lunch with a view", paid: "In exchange for 1 Reel", rotate: -8 },
+  { icon: CloudinaryIcons.sleepingBag, bg: "bg-theme-blue", caption: "Two nights in Bir", paid: "In exchange for 2 Stories", rotate: 3 },
+  { icon: CloudinaryIcons.balloon, bg: "bg-theme-orange", caption: "Up in the sky", paid: "In exchange for 1 Reel", rotate: 10 },
 ];
 
 const STAMPS = ["Profile", "Found", "Checked in", "Redeemed", "Code", "Created", "Posted"];
@@ -127,12 +127,12 @@ export function TrailFinale({ places }: { places: TrailPlace[] }) {
               {[..."You made it!"].map((ch, i) => (
                 <motion.span
                   key={i}
-                  className="inline-block"
+                  className={ch === " " ? "inline-block w-[0.28em]" : "inline-block"}
                   initial={reduce ? false : { opacity: 0, y: -80, rotate: (i % 2 ? 1 : -1) * 30, scale: 0.4 }}
                   animate={go ? { opacity: 1, y: 0, rotate: 0, scale: 1 } : {}}
                   transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.15 + i * 0.05 }}
                 >
-                  {ch === " " ? " " : ch}
+                  {ch}
                 </motion.span>
               ))}
             </span>

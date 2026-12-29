@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -77,25 +77,25 @@ export function Accordion({
                 </span>
               </button>
             </Heading>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  key="panel"
-                  initial={reduceMotion ? false : { height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={reduceMotion ? { opacity: 0, transition: { duration: 0 } } : { height: 0, opacity: 0 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut" }}
-                  className="overflow-hidden"
-                >
-                  <div className="px-5 pb-5 text-[15px] leading-relaxed text-black/75 sm:px-6 sm:text-[16px]">
-                    {item.content}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Always rendered, so closed answers are still in the HTML for search and AI crawlers.
+                visibility: hidden keeps them away from the keyboard and screen readers. */}
+            <motion.div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              initial={false}
+              animate={isOpen ? "open" : "closed"}
+              variants={{
+                open: { height: "auto", opacity: 1, visibility: "visible" },
+                closed: { height: 0, opacity: 0, transitionEnd: { visibility: "hidden" } },
+              }}
+              transition={{ duration: reduceMotion ? 0 : 0.25, ease: "easeOut", visibility: { duration: 0 } }}
+              className="overflow-hidden"
+            >
+              <div className="px-5 pb-5 text-[15px] leading-relaxed text-black/75 sm:px-6 sm:text-[16px]">
+                {item.content}
+              </div>
+            </motion.div>
           </div>
         );
       })}
