@@ -92,11 +92,15 @@ export default function AboutPage() {
 
           <h3 className="text-lg md:text-xl font-bold mb-2 text-black">Who runs it?</h3>
           <p>
-            {siteConfig.name} is run by {siteConfig.company}, registered in {siteConfig.jurisdiction}. The team is
-            Sudhanshu, Sarthak, Rishabh and Deepak. Reach us at{" "}
+            {siteConfig.name} is run by {siteConfig.company}, registered in {siteConfig.jurisdiction}. It was
+            founded by four IIT Mandi graduates: {new Intl.ListFormat("en-GB").format(siteConfig.founders.map((f) => f.name))}. Reach us at{" "}
             <a href={`mailto:${siteConfig.email}`} className="underline underline-offset-4">
               {siteConfig.email}
             </a>
+            , or read the{" "}
+            <Link href="/company" className="underline underline-offset-4">
+              company profile
+            </Link>
             .
           </p>
         </section>
