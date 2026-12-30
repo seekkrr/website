@@ -15,6 +15,13 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://seekkrr.co
 export const siteConfig = {
   name: "SeekKrr",
   company: "SOLOQUEST PRIVATE LIMITED",
+  // Shown on /company and /about, and in the structured data.
+  founders: [
+    { name: "Sudhanshu Rai", college: "IIT Mandi", graduated: 2024 },
+    { name: "Sarthak Singh", college: "IIT Mandi", graduated: 2024 },
+    { name: "Deepak Khatri", college: "IIT Mandi", graduated: 2023 },
+    { name: "Rishabh Maheshwari", college: "IIT Mandi", graduated: 2024 },
+  ],
   address: "Rajrooppur, Allahabad",
   postalCode: "211011",
   jurisdiction: "Uttar Pradesh, India",

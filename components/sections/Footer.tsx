@@ -8,6 +8,7 @@ const FOOTER_LINKS = [
     { name: "For Business", href: "/business" },
     { name: "Places", href: "/places" },
     { name: "Guides", href: "/guides" },
+    { name: "Company", href: "/company" },
     ...(siteFeatures.plans ? [{ name: "Business Pricing", href: "/business/pricing" }] : []),
     { name: "Terms and Conditions", href: "/terms" },
     { name: "Privacy Policy", href: "/privacy" },
